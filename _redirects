@@ -1,0 +1,3 @@
+# A netlify.app aldomain vegleges atiranyitasa a sajat domainre (Google csak ezt indexelje)
+https://fuziorsi-fitness.netlify.app/*  https://fuziorsifitness.hu/:splat  301!
+http://fuziorsi-fitness.netlify.app/*   https://fuziorsifitness.hu/:splat  301!
