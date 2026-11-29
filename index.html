@@ -77,6 +77,14 @@
         },
         {
           "@type": "Offer",
+          "name": "Erős 40 felett",
+          "description": "8 hetes erősítő program 40 feletti nőknek: heti 2 edzőtermi + 2 otthoni edzés, kezdőknek és visszatérőknek.",
+          "price": "8990",
+          "priceCurrency": "HUF",
+          "url": "https://fuziorsifitness.hu/#programs"
+        },
+        {
+          "@type": "Offer",
           "name": "1:1 Online Coaching",
           "description": "Személyre szabott online coaching – edzésterv, táplálkozási tanácsadás, heti check-in.",
           "url": "https://fuziorsifitness.hu/#coaching"
@@ -963,6 +971,24 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
         </div>
       </div>
 
+      <!-- Erős 40 felett -->
+      <div class="prog-overview-card reveal reveal-delay-2">
+        <div class="prog-badge" data-i18n="programs.new">Új</div>
+        <div class="prog-card-top">
+          <div class="prog-icon">💪</div>
+          <h3 class="prog-card-title" data-i18n="programs.p5.title">Erős 40 felett</h3>
+          <p class="prog-card-sub" data-i18n="programs.p5.sub">Terem + otthon · 8 hét · Kezdő</p>
+          <p class="prog-short-desc" data-i18n="programs.p5.desc">Erősítő program 40 feletti nőknek: heti 2 termi és 2 otthoni edzés, ízületkímélő gyakorlatok rajzos magyarázattal, és pontosan leírva, mit csinálj aznap.</p>
+        </div>
+        <div class="prog-card-bottom">
+          <div class="prog-price">8 990 Ft<span data-i18n="programs.once">egyszeri letöltés</span></div>
+          <div class="prog-btns">
+            <button class="btn-details" data-i18n="programs.details" onclick="openModal('modal-eros40')">Részletek →</button>
+            <button class="btn-buy-sm" data-i18n="programs.buy" data-cta="buy-eros40" onclick="openPayment('Erős 40 felett','8 990 Ft','8990')">Megveszem</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Komplett -->
       <div class="prog-overview-card reveal reveal-delay-3">
         <div class="prog-card-top">
@@ -1244,6 +1270,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
         <ul>
           <li><a href="#" data-i18n="footer.prog1" onclick="openModal('modal-beginner')">Kezdő Életmódváltó</a></li>
           <li><a href="#" data-i18n="footer.prog2" onclick="openModal('modal-advanced')">Női Alakformáló</a></li>
+          <li><a href="#" data-i18n="footer.prog5" onclick="openModal('modal-eros40')">Erős 40 felett</a></li>
           <li><a href="#" data-i18n="footer.prog3" onclick="openModal('modal-receptkonyv')">Egészséges Receptkönyv</a></li>
           <li><a href="#" data-i18n="footer.prog4" onclick="openModal('modal-bundle')">Komplett Csomag</a></li>
           <li><a href="#coaching" data-i18n="footer.prog5">Online 1:1 Coaching</a></li>
@@ -1381,6 +1408,40 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
     <div class="modal-footer">
       <div class="modal-price">7 990 Ft <span>/ egyszeri letöltés</span></div>
       <button class="btn-buy-modal" onclick="closeModal('modal-advanced'); openPayment('Női Alakformáló Program','7 990 Ft','7990')">Megveszem →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-eros40" onclick="closeModalOverlay(event,'modal-eros40')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-eros40')">✕</button>
+    <div class="modal-header">
+      <div class="prog-icon-lg">💪</div>
+      <h2>Erős 40 felett</h2>
+      <p>8 hetes erősítő program nőknek · heti 2 terem + 2 otthon · kezdőknek és visszatérőknek</p>
+    </div>
+    <div class="modal-body">
+      <h3>Miről szól ez a program?</h3>
+      <p style="font-size:.92rem;color:var(--text-mid);line-height:1.8;margin-bottom:1rem">Ha 40 felett szeretnél erősebb lenni, de nem tudod, hol kezdd, vagy tartasz attól, hogy fájni fog a térded vagy a vállad, ez a program lépésről lépésre végigvisz 8 héten. Minden napra pontosan le van írva, mit csinálj, hány sorozatot és ismétlést, és mikor emelj a súlyon.</p>
+      <h3>Mit tartalmaz?</h3>
+      <ul class="modal-features-list">
+        <li><strong>8 hét, heti 4 edzés</strong> – 2 edzőtermi és 2 otthoni, alkalmanként kb. 40 perc</li>
+        <li><strong>18 gyakorlat rajzos magyarázattal</strong> – kezdő- és véghelyzet, nyíllal, tipikus hibákkal és könnyített változattal</li>
+        <li><strong>Heti lapok</strong> – sorozat, ismétlés, pihenő és terhelés minden edzésre, nyomtatható, kitölthető</li>
+        <li><strong>Ízületkímélő útmutató</strong> – térdre, csípőre és vállra, és hogy mikor állj meg</li>
+        <li><strong>Haladásnapló mérleg nélkül</strong> – energia, alvás, erő és az, hogy hogyan állnak a ruháid</li>
+      </ul>
+      <h3>Kinek ajánlom?</h3>
+      <ul class="modal-features-list">
+        <li>40 feletti nőknek, akik most kezdenek, vagy hosszabb kihagyás után térnek vissza</li>
+        <li>Akinek heti 2 alkalommal van ideje edzőterembe menni, és 2-szer otthon edzene</li>
+        <li>Aki egyszeri vásárlást szeretne, előfizetés nélkül</li>
+      </ul>
+      <p style="font-size:.82rem;color:var(--text-mid);line-height:1.6;margin-top:1rem">Ha krónikus betegséged, szív- vagy érrendszeri panaszod, friss sérülésed vagy csontritkulásod van, kezdés előtt egyeztess orvosoddal.</p>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-price">8 990 Ft <span>/ egyszeri letöltés</span></div>
+      <button class="btn-buy-modal" onclick="closeModal('modal-eros40'); openPayment('Erős 40 felett','8 990 Ft','8990')">Megveszem →</button>
     </div>
   </div>
 </div>
@@ -1651,6 +1712,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
       <li>Kezdő Életmódváltó Program (PDF) – 4 990 Ft</li>
       <li>Női Alakformáló Program (PDF) – 7 990 Ft</li>
       <li>Egészséges Receptkönyv (PDF) – 3 990 Ft</li>
+      <li>Erős 40 felett (PDF) – 8 990 Ft</li>
       <li>Komplett Csomag (2 PDF + Receptkönyv) – 14 990 Ft</li>
       <li>Online 1:1 Coaching – 20 000 Ft/hó</li>
     </ul>
@@ -1926,6 +1988,7 @@ let currentProduct = { name: '', price: '', code: '' };
 const productNamesDE = {
   'Kezdő Életmódváltó Program': 'Einsteiger-Lifestyle-Programm',
   'Női Alakformáló Program': 'Frauen-Bodyforming-Programm',
+  'Erős 40 felett': 'Stark ab 40',
   'Komplett Csomag (2 edzésprogram + Receptkönyv)': 'Komplettpaket (2 Trainingsprogramme + Rezeptbuch)',
   'Egészséges Receptkönyv (55 recept)': 'Gesundes Rezeptbuch (55 Rezepte)',
   'Online 1:1 Coaching (1 hónap)': 'Online 1:1 Coaching (1 Monat)'
@@ -2353,6 +2416,11 @@ const translations = {
     "footer.col1": "Programok",
     "footer.prog1": "Kezdő Életmódváltó",
     "footer.prog2": "Női Alakformáló",
+    "footer.prog5": "Erős 40 felett",
+    "programs.new": "Új",
+    "programs.p5.title": "Erős 40 felett",
+    "programs.p5.sub": "Terem + otthon · 8 hét · Kezdő",
+    "programs.p5.desc": "Erősítő program 40 feletti nőknek: heti 2 termi és 2 otthoni edzés, ízületkímélő gyakorlatok rajzos magyarázattal, és pontosan leírva, mit csinálj aznap.",
     "footer.prog3": "Egészséges Receptkönyv",
     "footer.prog4": "Komplett Csomag",
     "footer.prog5": "Online 1:1 Coaching",
@@ -2652,6 +2720,11 @@ const translations = {
     "footer.col1": "Programme",
     "footer.prog1": "Einsteiger-Lifestyle",
     "footer.prog2": "Frauen-Bodyforming",
+    "footer.prog5": "Stark ab 40",
+    "programs.new": "Neu",
+    "programs.p5.title": "Stark ab 40",
+    "programs.p5.sub": "Studio + Zuhause · 8 Wochen · Einsteiger",
+    "programs.p5.desc": "Krafttraining für Frauen ab 40: pro Woche 2 Einheiten im Studio und 2 zu Hause, gelenkschonende Übungen mit Illustrationen und genau beschrieben, was du an jedem Tag machst.",
     "footer.prog3": "Gesundes Rezeptbuch",
     "footer.prog4": "Komplettpaket",
     "footer.prog5": "Online 1:1 Coaching",
