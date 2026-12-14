@@ -325,6 +325,15 @@ section{padding:6rem 0}
 .prog-overview-card.featured .btn-details{color:var(--beige-300)}
 .btn-buy-sm{display:inline-block;padding:.6rem 1.3rem;background:var(--brown);color:var(--white);border-radius:40px;text-decoration:none;font-size:.8rem;font-weight:500;border:none;cursor:pointer;transition:all .3s;font-family:var(--sans)}
 .btn-buy-sm:hover{background:var(--brown-dark);transform:translateY(-1px)}
+#gumroad{background:var(--white)}
+#gumroad .prog-overview-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+#gumroad .prog-card-bottom{flex-direction:column;align-items:flex-start;gap:.9rem}
+#gumroad .prog-btns{align-items:flex-start}
+#gumroad .btn-buy-sm{white-space:nowrap;padding:.6rem 1.05rem}
+.gumroad-all{text-align:center;margin-top:2rem;font-size:.85rem}
+.gumroad-all a{color:var(--brown);text-decoration:underline}
+.gumroad-all a:hover{color:var(--brown-dark)}
+[data-lang-only][hidden]{display:none!important}
 .prog-overview-card.featured .btn-buy-sm{background:var(--beige-200);color:var(--brown-dark)}
 .prog-overview-card.featured .btn-buy-sm:hover{background:var(--white)}
 
@@ -1010,6 +1019,105 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
   </div>
 </section>
 
+<!-- GUMROAD SHOP -->
+<section id="gumroad">
+  <div class="container">
+    <div class="programs-header reveal">
+      <h2 class="section-title" data-i18n="gumroad.title">Azonnali letöltés bankkártyával</h2>
+      <p data-i18n="gumroad.sub">A PDF-jeim a Gumroadon is elérhetők: kártyás fizetés, és a letöltési linket azonnal megkapod e-mailben.</p>
+    </div>
+      <div class="prog-overview-grid" data-lang-only="hu">
+        <div class="prog-overview-card reveal reveal-delay-1">
+          <div class="prog-card-top">
+            <h3 class="prog-card-title">Erős 40 felett</h3>
+            <p class="prog-card-sub">8 hetes erősítő program 40 feletti nőknek</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">19 €<span>egyszeri letöltés</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.buy" href="https://orsimagic2.gumroad.com/l/sccnx" target="_blank" rel="noopener">Megveszem a Gumroadon →</a>
+            </div>
+          </div>
+        </div>
+        <div class="prog-overview-card reveal reveal-delay-2">
+          <div class="prog-card-top">
+            <h3 class="prog-card-title">Egy főzés, öt ebéd</h3>
+            <p class="prog-card-sub">Meal prep útmutató: heti ebédek egyetlen főzésből</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">4,90 €<span>egyszeri letöltés</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.buy" href="https://orsimagic2.gumroad.com/l/ytddov" target="_blank" rel="noopener">Megveszem a Gumroadon →</a>
+            </div>
+          </div>
+        </div>
+        <div class="prog-overview-card reveal reveal-delay-3">
+          <div class="prog-card-top">
+            <h3 class="prog-card-title">Fehérje-puska</h3>
+            <p class="prog-card-sub">Fehérjeforrások és adagok egy oldalon</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">Ingyenes<span>PDF letöltés</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.free" href="https://orsimagic2.gumroad.com/l/ykmpum" target="_blank" rel="noopener">Ingyen letöltöm →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prog-overview-grid" data-lang-only="de">
+        <div class="prog-overview-card reveal reveal-delay-1">
+          <div class="prog-card-top">
+            <h3 class="prog-card-title">Stark ab 40</h3>
+            <p class="prog-card-sub">8-Wochen-Krafttraining für Frauen ab 40</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">19 €<span>einmaliger Download</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.buy" href="https://orsimagic2.gumroad.com/l/qaoac" target="_blank" rel="noopener">Auf Gumroad kaufen →</a>
+            </div>
+          </div>
+        </div>
+        <div class="prog-overview-card reveal reveal-delay-2">
+          <div class="prog-card-top">
+            <h3 class="prog-card-title">Einmal kochen, fünf Mittagessen</h3>
+            <p class="prog-card-sub">Meal-Prep-Guide: Mittagessen für die ganze Woche</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">4,90 €<span>einmaliger Download</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.buy" href="https://orsimagic2.gumroad.com/l/tcerbb" target="_blank" rel="noopener">Auf Gumroad kaufen →</a>
+            </div>
+          </div>
+        </div>
+        <div class="prog-overview-card reveal reveal-delay-3">
+          <div class="prog-card-top">
+            <h3 class="prog-card-title">Cook Once, Five Lunches (English)</h3>
+            <p class="prog-card-sub">Die englische Ausgabe des Meal-Prep-Guides</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">4,90 €<span>einmaliger Download</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.buy" href="https://orsimagic2.gumroad.com/l/egyov" target="_blank" rel="noopener">Auf Gumroad kaufen →</a>
+            </div>
+          </div>
+        </div>
+        <div class="prog-overview-card reveal reveal-delay-3">
+          <div class="prog-card-top">
+            <h3 class="prog-card-title">Protein-Spickzettel</h3>
+            <p class="prog-card-sub">Eiweißquellen und Portionen auf einer Seite</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">Kostenlos<span>PDF-Download</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.free" href="https://orsimagic2.gumroad.com/l/kytnh" target="_blank" rel="noopener">Kostenlos herunterladen →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    <p class="gumroad-all"><a href="https://orsimagic2.gumroad.com" target="_blank" rel="noopener" data-i18n="gumroad.all">Az összes termék a Gumroad-boltban →</a></p>
+  </div>
+</section>
+
 <!-- NUTRITION SECTION -->
 <!-- ===== CTA STRIP: COACHING ===== -->
 <div id="cta-strip-coaching" style="background:var(--brown-dark);padding:2.2rem 0">
@@ -1275,6 +1383,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
           <li><a href="#" data-i18n="footer.prog3" onclick="openModal('modal-receptkonyv')">Egészséges Receptkönyv</a></li>
           <li><a href="#" data-i18n="footer.prog4" onclick="openModal('modal-bundle')">Komplett Csomag</a></li>
           <li><a href="#coaching" data-i18n="footer.prog5">Online 1:1 Coaching</a></li>
+          <li><a href="https://orsimagic2.gumroad.com" target="_blank" rel="noopener" data-i18n="footer.gumroad">Gumroad-bolt</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2269,6 +2378,12 @@ const translations = {
     "programs.once": "egyszeri letöltés",
     "programs.details": "Részletek →",
     "programs.buy": "Megveszem",
+    "gumroad.title": "Azonnali letöltés bankkártyával",
+    "gumroad.sub": "A PDF-jeim a Gumroadon is elérhetők: kártyás fizetés, és a letöltési linket azonnal megkapod e-mailben.",
+    "gumroad.btn.buy": "Megveszem a Gumroadon →",
+    "gumroad.btn.free": "Ingyen letöltöm →",
+    "gumroad.all": "Az összes termék a Gumroad-boltban →",
+    "footer.gumroad": "Gumroad-bolt",
     "programs.popular": "Legnépszerűbb",
     "programs.p1.title": "Kezdő Életmódváltó",
     "programs.p1.sub": "Otthoni program · 4 hét · Ízületkímélő",
@@ -2574,6 +2689,12 @@ const translations = {
     "programs.once": "einmaliger Download",
     "programs.details": "Details →",
     "programs.buy": "Kaufen",
+    "gumroad.title": "Sofort-Download mit Karte",
+    "gumroad.sub": "Meine PDFs gibt es auch auf Gumroad: Kartenzahlung, und den Download-Link bekommst du sofort per E-Mail.",
+    "gumroad.btn.buy": "Auf Gumroad kaufen →",
+    "gumroad.btn.free": "Kostenlos herunterladen →",
+    "gumroad.all": "Alle Produkte im Gumroad-Shop →",
+    "footer.gumroad": "Gumroad-Shop",
     "programs.popular": "Am beliebtesten",
     "programs.p1.title": "Einsteiger-Lifestyle",
     "programs.p1.sub": "Heimprogramm · 4 Wochen · Gelenkschonend",
@@ -2845,6 +2966,11 @@ function setLang(lang){
   }
 
   document.documentElement.lang = lang;
+
+  // Language-specific blocks (Gumroad shop cards)
+  document.querySelectorAll('[data-lang-only]').forEach(el => {
+    el.hidden = el.getAttribute('data-lang-only') !== lang;
+  });
 
   // Re-sync the pay method summary text if payment page is currently relevant
   const activeTabTransfer = document.getElementById('tabTransfer');
