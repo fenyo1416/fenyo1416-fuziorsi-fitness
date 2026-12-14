@@ -77,6 +77,14 @@
         },
         {
           "@type": "Offer",
+          "name": "Nyugodt ünnep, erős január",
+          "description": "6 hetes otthoni program: 14 ünnepi nap napi 15–20 perces edzéssel, majd 4 januári hét heti 3 otthoni erősítéssel.",
+          "price": "7990",
+          "priceCurrency": "HUF",
+          "url": "https://fuziorsifitness.hu/#programs"
+        },
+        {
+          "@type": "Offer",
           "name": "Erős 40 felett",
           "description": "8 hetes erősítő program 40 feletti nőknek: heti 2 edzőtermi + 2 otthoni edzés, kezdőknek és visszatérőknek.",
           "price": "8990",
@@ -946,6 +954,24 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
     </div>
     <div class="prog-overview-grid">
 
+      <!-- Nyugodt ünnep, erős január -->
+      <div class="prog-overview-card reveal reveal-delay-1">
+        <div class="prog-badge" data-i18n="programs.holiday">Ünnepi</div>
+        <div class="prog-card-top">
+          <div class="prog-icon">🎄</div>
+          <h3 class="prog-card-title" data-i18n="programs.p6.title">Nyugodt ünnep, erős január</h3>
+          <p class="prog-card-sub" data-i18n="programs.p6.sub">Otthon · 6 hét · dec. 20. – jan. 31.</p>
+          <p class="prog-short-desc" data-i18n="programs.p6.desc">14 ünnepi nap rövid otthoni edzéssel és bűntudatmentes étkezési szokásokkal, utána 4 januári hét heti 3 otthoni erősítéssel, rajzos gyakorlatokkal.</p>
+        </div>
+        <div class="prog-card-bottom">
+          <div class="prog-price">7 990 Ft<span data-i18n="programs.once">egyszeri letöltés</span></div>
+          <div class="prog-btns">
+            <button class="btn-details" data-i18n="programs.details" onclick="openModal('modal-unnepi')">Részletek →</button>
+            <button class="btn-buy-sm" data-i18n="programs.buy" data-cta="buy-unnepi" onclick="openPayment('Nyugodt ünnep, erős január','7 990 Ft','7990')">Megveszem</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Kezdő -->
       <div class="prog-overview-card reveal reveal-delay-1">
         <div class="prog-card-top">
@@ -1029,6 +1055,18 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
       <div class="prog-overview-grid" data-lang-only="hu">
         <div class="prog-overview-card reveal reveal-delay-1">
           <div class="prog-card-top">
+            <h3 class="prog-card-title">Nyugodt ünnep, erős január</h3>
+            <p class="prog-card-sub">6 hetes otthoni program: ünnepi napok + januári erősítés</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">17 €<span>egyszeri letöltés</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.buy" href="https://orsimagic2.gumroad.com/l/ipkray" target="_blank" rel="noopener">Megveszem a Gumroadon →</a>
+            </div>
+          </div>
+        </div>
+        <div class="prog-overview-card reveal reveal-delay-1">
+          <div class="prog-card-top">
             <h3 class="prog-card-title">Erős 40 felett</h3>
             <p class="prog-card-sub">8 hetes erősítő program 40 feletti nőknek</p>
           </div>
@@ -1065,6 +1103,18 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
         </div>
       </div>
       <div class="prog-overview-grid" data-lang-only="de">
+        <div class="prog-overview-card reveal reveal-delay-1">
+          <div class="prog-card-top">
+            <h3 class="prog-card-title">Gelassen durch die Feiertage</h3>
+            <p class="prog-card-sub">6-Wochen-Programm für zu Hause: Feiertage + Kraft im Januar</p>
+          </div>
+          <div class="prog-card-bottom">
+            <div class="prog-price">17 €<span>einmaliger Download</span></div>
+            <div class="prog-btns">
+              <a class="btn-buy-sm" data-i18n="gumroad.btn.buy" href="https://orsimagic2.gumroad.com/l/mlggyf" target="_blank" rel="noopener">Auf Gumroad kaufen →</a>
+            </div>
+          </div>
+        </div>
         <div class="prog-overview-card reveal reveal-delay-1">
           <div class="prog-card-top">
             <h3 class="prog-card-title">Stark ab 40</h3>
@@ -1379,7 +1429,8 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
         <ul>
           <li><a href="#" data-i18n="footer.prog1" onclick="openModal('modal-beginner')">Kezdő Életmódváltó</a></li>
           <li><a href="#" data-i18n="footer.prog2" onclick="openModal('modal-advanced')">Női Alakformáló</a></li>
-          <li><a href="#" data-i18n="footer.prog5" onclick="openModal('modal-eros40')">Erős 40 felett</a></li>
+          <li><a href="#" data-i18n="footer.prog7" onclick="openModal('modal-unnepi')">Nyugodt ünnep, erős január</a></li>
+          <li><a href="#" data-i18n="footer.prog6" onclick="openModal('modal-eros40')">Erős 40 felett</a></li>
           <li><a href="#" data-i18n="footer.prog3" onclick="openModal('modal-receptkonyv')">Egészséges Receptkönyv</a></li>
           <li><a href="#" data-i18n="footer.prog4" onclick="openModal('modal-bundle')">Komplett Csomag</a></li>
           <li><a href="#coaching" data-i18n="footer.prog5">Online 1:1 Coaching</a></li>
@@ -1519,6 +1570,42 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
     <div class="modal-footer">
       <div class="modal-price">7 990 Ft <span>/ egyszeri letöltés</span></div>
       <button class="btn-buy-modal" onclick="closeModal('modal-advanced'); openPayment('Női Alakformáló Program','7 990 Ft','7990')">Megveszem →</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-unnepi" onclick="closeModalOverlay(event,'modal-unnepi')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-unnepi')">✕</button>
+    <div class="modal-header">
+      <div class="prog-icon-lg">🎄</div>
+      <h2>Nyugodt ünnep, erős január</h2>
+      <p>6 hetes otthoni program · dec. 20. – jan. 31. · napi 15–20 perc az ünnepekben, heti 3 edzés januárban</p>
+    </div>
+    <div class="modal-body">
+      <h3>Miről szól ez a program?</h3>
+      <p style="font-size:.92rem;color:var(--text-mid);line-height:1.8;margin-bottom:1rem">Az ünnepek alatt sem kell kiesned a ritmusból, és nem kell utána „újrakezdened". Először 14 napon át rövid, otthoni edzések és egyszerű szokások segítenek nyugodtan átvészelni az ünnepi időszakot, utána 4 héten át heti 3 otthoni erősítéssel építed fel az erődet januárban.</p>
+      <h3>Mit tartalmaz?</h3>
+      <ul class="modal-features-list">
+        <li><strong>14 ünnepi nap (dec. 20. – jan. 2.)</strong> – napi 15–20 perces otthoni edzés, és 8 perces minimum nap, amikor az idő vagy az energia kevés</li>
+        <li><strong>Pipálható naptár</strong> – egy pillantással látod, hol tartasz</li>
+        <li><strong>„Ünnepi asztal bűntudat nélkül"</strong> – 8 egyszerű szokás, tiltás és kalóriaszámolás nélkül</li>
+        <li><strong>4 januári hét (jan. 4–31.)</strong> – heti 3 otthoni erősítés</li>
+        <li><strong>11 gyakorlat saját rajzos ábrával</strong> – kezdő- és véghelyzet, tipikus hibák</li>
+        <li><strong>Haladásnapló mérleg nélkül</strong> – energia, alvás, erő és az, hogy hogyan állnak a ruháid</li>
+      </ul>
+      <h3>Mire lesz szükséged?</h3>
+      <ul class="modal-features-list">
+        <li>Egy szék</li>
+        <li>Kézisúlyzó vagy vizes palack</li>
+        <li>Mini gumiszalag</li>
+        <li>Matrac</li>
+      </ul>
+      <p style="font-size:.82rem;color:var(--text-mid);line-height:1.6;margin-top:1rem">Ha krónikus betegséged, szív- vagy érrendszeri panaszod, friss sérülésed vagy csontritkulásod van, kezdés előtt egyeztess orvosoddal.</p>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-price">7 990 Ft <span>/ egyszeri letöltés</span></div>
+      <button class="btn-buy-modal" onclick="closeModal('modal-unnepi'); openPayment('Nyugodt ünnep, erős január','7 990 Ft','7990')">Megveszem →</button>
     </div>
   </div>
 </div>
@@ -1823,6 +1910,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
       <li>Kezdő Életmódváltó Program (PDF) – 4 990 Ft</li>
       <li>Női Alakformáló Program (PDF) – 7 990 Ft</li>
       <li>Egészséges Receptkönyv (PDF) – 3 990 Ft</li>
+      <li>Nyugodt ünnep, erős január (PDF) – 7 990 Ft</li>
       <li>Erős 40 felett (PDF) – 8 990 Ft</li>
       <li>Komplett Csomag (2 PDF + Receptkönyv) – 14 990 Ft</li>
       <li>Online 1:1 Coaching – 20 000 Ft/hó</li>
@@ -2101,6 +2189,7 @@ let currentProduct = { name: '', price: '', code: '' };
 const productNamesDE = {
   'Kezdő Életmódváltó Program': 'Einsteiger-Lifestyle-Programm',
   'Női Alakformáló Program': 'Frauen-Bodyforming-Programm',
+  'Nyugodt ünnep, erős január': 'Gelassen durch die Feiertage, stark ins neue Jahr',
   'Erős 40 felett': 'Stark ab 40',
   'Komplett Csomag (2 edzésprogram + Receptkönyv)': 'Komplettpaket (2 Trainingsprogramme + Rezeptbuch)',
   'Egészséges Receptkönyv (55 recept)': 'Gesundes Rezeptbuch (55 Rezepte)',
@@ -2536,7 +2625,12 @@ const translations = {
     "footer.col1": "Programok",
     "footer.prog1": "Kezdő Életmódváltó",
     "footer.prog2": "Női Alakformáló",
-    "footer.prog5": "Erős 40 felett",
+    "footer.prog6": "Erős 40 felett",
+    "footer.prog7": "Nyugodt ünnep, erős január",
+    "programs.holiday": "Ünnepi",
+    "programs.p6.title": "Nyugodt ünnep, erős január",
+    "programs.p6.sub": "Otthon · 6 hét · dec. 20. – jan. 31.",
+    "programs.p6.desc": "14 ünnepi nap rövid otthoni edzéssel és bűntudatmentes étkezési szokásokkal, utána 4 januári hét heti 3 otthoni erősítéssel, rajzos gyakorlatokkal.",
     "programs.new": "Új",
     "programs.p5.title": "Erős 40 felett",
     "programs.p5.sub": "Terem + otthon · 8 hét · Kezdő",
@@ -2847,7 +2941,12 @@ const translations = {
     "footer.col1": "Programme",
     "footer.prog1": "Einsteiger-Lifestyle",
     "footer.prog2": "Frauen-Bodyforming",
-    "footer.prog5": "Stark ab 40",
+    "footer.prog6": "Stark ab 40",
+    "footer.prog7": "Gelassen durch die Feiertage",
+    "programs.holiday": "Feiertage",
+    "programs.p6.title": "Gelassen durch die Feiertage, stark ins neue Jahr",
+    "programs.p6.sub": "Zu Hause · 6 Wochen · 20. Dez. – 31. Jan.",
+    "programs.p6.desc": "14 Feiertage mit kurzen Home-Workouts und Essgewohnheiten ohne Schuldgefühle, danach 4 Januarwochen mit 3 Kraft-Einheiten pro Woche zu Hause und illustrierten Übungen.",
     "programs.new": "Neu",
     "programs.p5.title": "Stark ab 40",
     "programs.p5.sub": "Studio + Zuhause · 8 Wochen · Einsteiger",
