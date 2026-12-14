@@ -122,7 +122,7 @@
           "name": "Hogyan kapom meg az edzésprogramot letöltés után?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A vásárlás után Revolut vagy banki átutaláson keresztül fizetsz, majd e-mailben küldöm el a PDF fájlt 24 órán belül."
+            "text": "Banki átutalásnál vagy Revolut QR-kódos fizetésnél a befizetés beérkezése után 24 órán belül e-mailben küldöm a letöltési linket. Kártyás (Gumroad) vásárlásnál a PDF azonnal letölthető."
           }
         },
         {
@@ -767,6 +767,113 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
 .exit-popup-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.15);border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;color:var(--white);transition:all .2s}
 .exit-popup-close:hover{background:rgba(255,255,255,.3)}
 
+/* ===== PROFI-1: egységes ritmus, tipográfiai hierarchia, kártyák, programválasztó ===== */
+:root{--section-y:clamp(4.5rem,8vw,7rem);--shadow-sm:0 1px 2px rgba(74,55,40,.05),0 6px 18px -10px rgba(74,55,40,.16);--shadow-md:0 2px 6px rgba(74,55,40,.05),0 22px 44px -18px rgba(74,55,40,.28)}
+section{padding:var(--section-y) 0}
+#hero{padding-bottom:0}
+#email-signup{padding:clamp(4rem,7vw,6rem) 0}
+/* szekcióváltás: finom hajszálvonal a világos szekciók között */
+#results,#program-finder,#programs,#gumroad,#nutrition,#testimonials,#faq,#contact{border-top:1px solid rgba(229,213,184,.55)}
+#program-finder{background:var(--white)}
+/* kicker + cím + alcím */
+.section-label,p.section-label.section-label{font-size:.7rem;font-weight:600;letter-spacing:.24em;line-height:1.4;color:var(--brown);margin:0 0 1rem}
+.section-label::before{width:28px;background:var(--beige-400)}
+.section-label[style*="justify-content:center"]::after{content:'';display:block;width:28px;height:1px;background:var(--beige-400)}
+.signup-text p.section-label.section-label{color:var(--beige-300)}
+.section-title{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.12;letter-spacing:-.005em;margin-bottom:1.1rem}
+.section-head{text-align:center;max-width:760px;margin:0 auto 3.5rem}
+.section-title{text-wrap:balance}
+.section-sub,.programs-header p:not(.section-label),.results-header p:not(.section-label),.blog-header p:not(.section-label){font-size:1.02rem;color:var(--text-mid);font-weight:300;line-height:1.75;max-width:58ch;margin-left:auto;margin-right:auto}
+.programs-header,.results-header,.blog-header,.testimonials-header{max-width:640px;margin-bottom:3.5rem}
+/* hero CTA-k */
+.hero-content{padding-bottom:5rem}
+.hero-btns{gap:1.1rem}
+.hero-btns .btn-primary{padding:1.05rem 2.4rem;font-size:.95rem;box-shadow:0 12px 30px -12px rgba(74,55,40,.6)}
+.hero-btns .btn-primary::after{content:'→';display:inline-block;margin-left:.6rem;transition:transform .3s}
+.hero-btns .btn-primary:hover::after{transform:translateX(4px)}
+.hero-btns .btn-secondary{padding:1.05rem 2.2rem;font-size:.95rem;background:rgba(253,252,250,.75);border-color:var(--beige-300);color:var(--brown-dark)}
+.hero-btns .btn-secondary:hover{border-color:var(--brown);background:var(--white)}
+.btn-secondary{border-color:var(--beige-300)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+/* termékkártyák */
+.prog-overview-card{box-shadow:var(--shadow-sm);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.prog-overview-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--beige-200)}
+.prog-overview-card.featured{box-shadow:0 26px 54px -26px rgba(44,34,24,.7)}
+.prog-overview-card.featured:hover{box-shadow:0 30px 60px -24px rgba(44,34,24,.75)}
+.prog-icon{border:1px solid var(--beige-100)}
+.prog-overview-card.featured .prog-icon{border-color:rgba(255,255,255,.08)}
+.prog-card-title{font-size:1.55rem;line-height:1.2}
+.prog-price{font-size:2rem;line-height:1.05}
+.prog-price span{margin-top:.3rem}
+#programs .prog-card-bottom{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem 1rem}
+#programs .prog-price{grid-column:1;grid-row:1}
+#programs .prog-btns{display:contents}
+#programs .btn-details{grid-column:2;grid-row:1;justify-self:end}
+#programs .btn-buy-sm{grid-column:1/-1;grid-row:2;width:100%;text-align:center;padding:.8rem 1.2rem;font-size:.85rem}
+#programs .btn-card-pay{grid-column:1/-1;grid-row:3}
+.btn-card-pay{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.72rem 1.2rem;border:1.5px solid var(--beige-300);border-radius:40px;background:var(--white);color:var(--brown-dark);font-family:var(--sans);font-size:.82rem;font-weight:500;text-decoration:none;transition:border-color .3s,background .3s,transform .3s}
+.btn-card-pay:hover{border-color:var(--brown);background:var(--beige-50);transform:translateY(-1px)}
+.btn-card-pay svg{flex-shrink:0;color:var(--brown)}
+.testi-card,.blog-card,.results-stat,.result-card{box-shadow:var(--shadow-sm)}
+.testi-card:hover,.blog-card:hover{box-shadow:var(--shadow-md)}
+.faq-item.open .faq-question{color:var(--brown)}
+/* ===== PROGRAMVÁLASZTÓ TÁBLÁZAT ===== */
+.cmp-wrap{background:var(--white);border:1px solid var(--beige-100);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.cmp-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.cmp-table thead th{background:var(--beige-50);text-align:left;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);padding:1.1rem 1.3rem;border-bottom:1px solid var(--beige-200);white-space:nowrap}
+.cmp-table tbody th,.cmp-table td{padding:1.45rem 1.3rem;vertical-align:top;text-align:left;border-bottom:1px solid var(--beige-100);color:var(--text-mid);line-height:1.55;font-weight:300}
+.cmp-table tbody tr:last-child>*{border-bottom:none}
+.cmp-table tbody tr{transition:background .25s}
+.cmp-table tbody tr:hover{background:rgba(249,245,239,.7)}
+.cmp-table thead th:nth-child(1){width:19%}.cmp-table thead th:nth-child(2){width:24%}.cmp-table thead th:nth-child(3){width:12%}.cmp-table thead th:nth-child(4){width:17%}.cmp-table thead th:nth-child(5){width:17%}
+.cmp-name{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--brown-dark);line-height:1.2;margin-bottom:.4rem}
+.cmp-more{background:none;border:none;padding:0;font-family:var(--sans);font-size:.76rem;color:var(--brown);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cmp-more:hover{color:var(--brown-dark)}
+.cmp-chip{display:inline-block;padding:.3rem .8rem;border-radius:40px;font-size:.74rem;font-weight:500;white-space:nowrap;border:1px solid var(--beige-200);background:var(--beige-50);color:var(--brown-dark)}
+.cmp-chip.gym{background:var(--beige-100);border-color:var(--beige-300)}
+.cmp-chip.both{background:var(--white);border-color:var(--beige-400)}
+.cmp-time strong{display:block;font-weight:500;color:var(--brown-dark)}
+.cmp-time small,.cmp-price small{display:block;font-family:var(--sans);font-size:.76rem;font-weight:400;color:var(--text-light);margin-top:.25rem;line-height:1.45}
+.cmp-price{font-family:var(--serif);font-size:1.35rem;font-weight:500;color:var(--brown)!important;white-space:nowrap}
+.cmp-lbl{display:none}
+.cmp-swipe{display:none}
+@media(max-width:860px){
+  .cmp-wrap{background:none;border:none;box-shadow:none;border-radius:0;overflow:visible;margin:0 -1.25rem}
+  .cmp-table,.cmp-table tbody{display:block}
+  .cmp-table thead{display:none}
+  .cmp-table tbody{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 1.25rem 1.4rem;scroll-padding:0 1.25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cmp-table tbody::-webkit-scrollbar{display:none}
+  .cmp-table tr{display:flex;flex-direction:column;flex:0 0 84%;max-width:360px;scroll-snap-align:start;background:var(--white);border:1px solid var(--beige-100);border-radius:18px;box-shadow:var(--shadow-sm);padding:1.35rem 1.3rem .5rem}
+  .cmp-table tbody tr:hover{background:var(--white)}
+  .cmp-table tbody th{display:block;padding:0 0 .9rem;border-bottom:1px solid var(--beige-100)!important}
+  .cmp-table td{display:grid;grid-template-columns:5.4rem 1fr;gap:.7rem;padding:.75rem 0;border-bottom:1px solid var(--beige-100)}
+  .cmp-table tr>td:last-child{border-bottom:none}
+  .cmp-lbl{display:block;font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--beige-400);padding-top:.25rem;line-height:1.4}
+  .cmp-price{font-size:1.3rem;white-space:normal}
+  .cmp-price .cmp-lbl{font-family:var(--sans)}
+  .cmp-swipe{display:block;text-align:center;font-size:.74rem;letter-spacing:.04em;color:var(--text-light);margin-top:.2rem}
+}
+@media(max-width:768px){
+  section{padding:3.75rem 0}
+  #hero{padding-bottom:0}
+  #email-signup{padding:3.75rem 0}
+  .container{padding:0 1.25rem}
+  .section-title{font-size:clamp(1.9rem,7.6vw,2.4rem)}
+  .section-label,p.section-label.section-label{font-size:.66rem;letter-spacing:.2em}
+  .section-head,.programs-header,.results-header,.blog-header,.testimonials-header{margin-bottom:2.25rem}
+  .section-sub,.programs-header p:not(.section-label),.results-header p:not(.section-label),.blog-header p:not(.section-label){font-size:.94rem}
+  .hero-content{padding:3.5rem 1.25rem 3rem}
+  .hero-btns .btn-primary,.hero-btns .btn-secondary{padding:.95rem 1.6rem;font-size:.9rem}
+  .hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem 1rem}
+  .prog-card-bottom{padding:1.2rem 1.5rem 1.5rem}
+  #programs .btn-buy-sm,.btn-card-pay{min-height:44px}
+  .prog-overview-card:hover{transform:none}
+}
+@media(max-width:380px){
+  .container{padding:0 1rem}
+  .cmp-wrap{margin:0 -1rem}
+  .cmp-table tbody{padding-left:1rem;padding-right:1rem}
+}
 </style>
 <!-- EmailJS SDK – e-mail küldés közvetlenül a böngészőből, backend nélkül -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -945,6 +1052,72 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
   </div>
 </section>
 
+<!-- PROGRAMVÁLASZTÓ (összehasonlító táblázat) -->
+<section id="program-finder">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label" style="justify-content:center" data-i18n="cmp.label">Programválasztó</p>
+      <h2 class="section-title" data-i18n="cmp.title">Melyik program <em>való nekem?</em></h2>
+      <p class="section-sub" data-i18n="cmp.sub">A programok egymás mellett: kinek szól, hol edzel, meddig tart, mire lesz szükséged, és mennyibe kerül.</p>
+    </div>
+    <div class="cmp-wrap reveal">
+      <table class="cmp-table">
+        <thead><tr>
+          <th scope="col" data-i18n="cmp.h.prog">Program</th>
+          <th scope="col" data-i18n="cmp.h.who">Kinek</th>
+          <th scope="col" data-i18n="cmp.h.where">Hol</th>
+          <th scope="col" data-i18n="cmp.h.time">Időtartam</th>
+          <th scope="col" data-i18n="cmp.h.gear">Eszköz</th>
+          <th scope="col" data-i18n="cmp.h.price">Ár</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="cmp-prog"><span class="cmp-name" data-i18n="programs.p1.title">Kezdő Életmódváltó</span><button type="button" class="cmp-more" data-i18n="programs.details" onclick="openModal('modal-beginner')">Részletek →</button></th>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.who">Kinek</span><div class="cmp-val" data-i18n="cmp.p1.who">Kezdőknek, akik otthon, edzőterem nélkül, ízületkímélően mozognának</div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.where">Hol</span><div class="cmp-val"><span class="cmp-chip home" data-i18n="cmp.home">Otthon</span></div></td>
+            <td class="cmp-time"><span class="cmp-lbl" data-i18n="cmp.h.time">Időtartam</span><div class="cmp-val" data-i18n="cmp.p1.time"><strong>4 hét</strong><small>heti 3 edzés, max. 30–40 perc</small></div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.gear">Eszköz</span><div class="cmp-val" data-i18n="cmp.p1.gear">Vizespalack, szék</div></td>
+            <td class="cmp-price"><span class="cmp-lbl" data-i18n="cmp.h.price">Ár</span><div class="cmp-val">4 990 Ft</div></td>
+          </tr>
+          <tr>
+            <th scope="row" class="cmp-prog"><span class="cmp-name" data-i18n="programs.p6.title">Nyugodt ünnep, erős január</span><button type="button" class="cmp-more" data-i18n="programs.details" onclick="openModal('modal-unnepi')">Részletek →</button></th>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.who">Kinek</span><div class="cmp-val" data-i18n="cmp.p6.who">Akik az ünnepek alatt sem esnének ki a ritmusból, és januárban erősítenének</div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.where">Hol</span><div class="cmp-val"><span class="cmp-chip home" data-i18n="cmp.home">Otthon</span></div></td>
+            <td class="cmp-time"><span class="cmp-lbl" data-i18n="cmp.h.time">Időtartam</span><div class="cmp-val" data-i18n="cmp.p6.time"><strong>6 hét</strong><small>dec. 20. – jan. 31.</small></div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.gear">Eszköz</span><div class="cmp-val" data-i18n="cmp.p6.gear">Szék, kézisúlyzó vagy vizes palack, mini gumiszalag, matrac</div></td>
+            <td class="cmp-price"><span class="cmp-lbl" data-i18n="cmp.h.price">Ár</span><div class="cmp-val" data-i18n="cmp.p6.price">7 990 Ft<small>kártyával: 17 €</small></div></td>
+          </tr>
+          <tr>
+            <th scope="row" class="cmp-prog"><span class="cmp-name" data-i18n="programs.p5.title">Erős 40 felett</span><button type="button" class="cmp-more" data-i18n="programs.details" onclick="openModal('modal-eros40')">Részletek →</button></th>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.who">Kinek</span><div class="cmp-val" data-i18n="cmp.p5.who">40 feletti nőknek, akik most kezdenek, vagy kihagyás után térnek vissza</div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.where">Hol</span><div class="cmp-val"><span class="cmp-chip both" data-i18n="cmp.both">Terem + otthon</span></div></td>
+            <td class="cmp-time"><span class="cmp-lbl" data-i18n="cmp.h.time">Időtartam</span><div class="cmp-val" data-i18n="cmp.p5.time"><strong>8 hét</strong><small>heti 2 termi + 2 otthoni edzés, kb. 40 perc</small></div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.gear">Eszköz</span><div class="cmp-val" data-i18n="cmp.p5.gear">–</div></td>
+            <td class="cmp-price"><span class="cmp-lbl" data-i18n="cmp.h.price">Ár</span><div class="cmp-val" data-i18n="cmp.p5.price">8 990 Ft<small>kártyával: 19 €</small></div></td>
+          </tr>
+          <tr>
+            <th scope="row" class="cmp-prog"><span class="cmp-name" data-i18n="programs.p2.title">Női Alakformáló</span><button type="button" class="cmp-more" data-i18n="programs.details" onclick="openModal('modal-advanced')">Részletek →</button></th>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.who">Kinek</span><div class="cmp-val" data-i18n="cmp.p2.who">Haladóknak, legalább 2–3 hónap edzőtermi tapasztalattal</div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.where">Hol</span><div class="cmp-val"><span class="cmp-chip gym" data-i18n="cmp.gym">Edzőterem</span></div></td>
+            <td class="cmp-time"><span class="cmp-lbl" data-i18n="cmp.h.time">Időtartam</span><div class="cmp-val" data-i18n="cmp.p2.time"><strong>8 hét</strong><small>heti 4 edzés</small></div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.gear">Eszköz</span><div class="cmp-val" data-i18n="cmp.p2.gear">Gépek, szabad súlyok</div></td>
+            <td class="cmp-price"><span class="cmp-lbl" data-i18n="cmp.h.price">Ár</span><div class="cmp-val">7 990 Ft</div></td>
+          </tr>
+          <tr>
+            <th scope="row" class="cmp-prog"><span class="cmp-name" data-i18n="programs.p3.title">Komplett Csomag</span><button type="button" class="cmp-more" data-i18n="programs.details" onclick="openModal('modal-bundle')">Részletek →</button></th>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.who">Kinek</span><div class="cmp-val" data-i18n="cmp.p3.who">Akik a két edzésprogramot és a Receptkönyvet egyben kérnék</div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.where">Hol</span><div class="cmp-val"><span class="cmp-chip both" data-i18n="cmp.both">Terem + otthon</span></div></td>
+            <td class="cmp-time"><span class="cmp-lbl" data-i18n="cmp.h.time">Időtartam</span><div class="cmp-val" data-i18n="cmp.p3.time">–</div></td>
+            <td><span class="cmp-lbl" data-i18n="cmp.h.gear">Eszköz</span><div class="cmp-val" data-i18n="cmp.p3.gear">–</div></td>
+            <td class="cmp-price"><span class="cmp-lbl" data-i18n="cmp.h.price">Ár</span><div class="cmp-val">14 990 Ft</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-swipe" data-i18n="cmp.swipe">Húzd oldalra a többi programért →</p>
+  </div>
+</section>
+
 <!-- PROGRAMS -->
 <section id="programs">
   <div class="container">
@@ -969,6 +1142,8 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
           <div class="prog-btns">
             <button class="btn-details" data-i18n="programs.details" onclick="openModal('modal-unnepi')">Részletek →</button>
             <button class="btn-buy-sm" data-i18n="programs.buy" data-cta="buy-unnepi" onclick="openPayment('Nyugodt ünnep, erős január','7 990 Ft','7990')">Megveszem</button>
+            <a class="btn-card-pay" data-lang-only="hu" href="https://orsimagic2.gumroad.com/l/ipkray" target="_blank" rel="noopener" data-cta="card-unnepi"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></svg><span>Kártyával, azonnal (17 €)</span></a>
+            <a class="btn-card-pay" data-lang-only="de" hidden href="https://orsimagic2.gumroad.com/l/mlggyf" target="_blank" rel="noopener" data-cta="card-unnepi-de"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></svg><span>Sofort mit Karte (17 €)</span></a>
           </div>
         </div>
       </div>
@@ -1022,6 +1197,8 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
           <div class="prog-btns">
             <button class="btn-details" data-i18n="programs.details" onclick="openModal('modal-eros40')">Részletek →</button>
             <button class="btn-buy-sm" data-i18n="programs.buy" data-cta="buy-eros40" onclick="openPayment('Erős 40 felett','8 990 Ft','8990')">Megveszem</button>
+            <a class="btn-card-pay" data-lang-only="hu" href="https://orsimagic2.gumroad.com/l/sccnx" target="_blank" rel="noopener" data-cta="card-eros40"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></svg><span>Kártyával, azonnal (19 €)</span></a>
+            <a class="btn-card-pay" data-lang-only="de" hidden href="https://orsimagic2.gumroad.com/l/qaoac" target="_blank" rel="noopener" data-cta="card-eros40-de"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></svg><span>Sofort mit Karte (19 €)</span></a>
           </div>
         </div>
       </div>
@@ -1050,6 +1227,7 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
 <section id="gumroad">
   <div class="container">
     <div class="programs-header reveal">
+      <p class="section-label" style="justify-content:center" data-i18n="gumroad.label">Kártyás fizetés</p>
       <h2 class="section-title" data-i18n="gumroad.title">Azonnali letöltés bankkártyával</h2>
       <p data-i18n="gumroad.sub">A PDF-jeim a Gumroadon is elérhetők: kártyás fizetés, és a letöltési linket azonnal megkapod e-mailben.</p>
     </div>
@@ -1377,13 +1555,13 @@ footer{background:var(--brown-dark);color:rgba(255,255,255,.6)}
         <p data-i18n="faq.note">Ha nem találod a választ itt, írj bátran a kapcsolat szekcióban!</p>
       </div>
       <div class="faq-list reveal reveal-delay-2">
-        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q1">Hogyan zajlik a vásárlás folyamata?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a1">A „Megveszem" gombra kattintva megjelenik a fizetési oldal, ahol választhatsz banki átutalás vagy Revolut QR-kódos fizetés között. Töltsd ki az adataidat (név, e-mail, lakcím), majd fizess a kiválasztott móddal. A beérkezés után 24 órán belül e-mailben küldöm a letöltési linket.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q2">Hogyan kapom meg a PDF programot?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a2">Fizetés után 24 órán belül e-mailben küldöm a letöltési linket. A PDF-et bármilyen eszközön megnyithatod, kinyomtathatod, vagy offline is használhatod. Az anyag a tiéd marad örökre.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q1">Hogyan zajlik a vásárlás folyamata?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a1">Két úton vásárolhatsz. <strong>Átutalással:</strong> a „Megveszem” gombra kattintva megjelenik a fizetési oldal, ahol banki átutalás vagy Revolut QR-kódos fizetés közül választhatsz. Töltsd ki az adataidat (név, e-mail, lakcím), majd fizess – a befizetés beérkezése után 24 órán belül e-mailben küldöm a letöltési linket. <strong>Kártyával (Gumroad):</strong> azoknál a termékeknél, ahol „Kártyával, azonnal” gomb is van, a Gumroadon fizetsz bankkártyával, és a PDF-et azonnal letöltheted.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q2">Hogyan kapom meg a PDF programot?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a2">Átutalásnál vagy Revolut QR-kódos fizetésnél a befizetés beérkezése után 24 órán belül e-mailben küldöm a letöltési linket. Kártyás (Gumroad) vásárlásnál a PDF azonnal letölthető, és a linket e-mailben is megkapod. A PDF-et bármilyen eszközön megnyithatod, kinyomtathatod, vagy offline is használhatod. Az anyag a tiéd marad örökre.</div></div></div>
         <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q3">Mikor látok eredményt?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a3">Az első változásokat már 2–3 hét után érezni fogod – energiaszintben, alvásban, közérzetben. Látható fizikai változásra általában 4–6 hét következetes munka kell. A coaching minimum 2 hónapra szól, mert ennyi idő kell a tartós eredményekhez.</div></div></div>
         <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q4">Kell-e edzőtermi belépő?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a4">A Kezdő Életmódváltó program teljes egészében otthon elvégezhető – mindössze vizespalackokra és egy székre van szükség. A Női Alakformáló program edzőtermi felszerelést igényel (gépek, szabad súlyok).</div></div></div>
         <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q5">Vannak egészségügyi feltételek?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a5">Az online coaching feltétele a teljesen egészséges állapot. Sajnos nem tudok fogadni mozgásszervi sérüléssel (pl. gerincsérv, súlyos ízületi fájdalmak), krónikus betegséggel küzdőket, várandósokat, vagy 6 hónapon belül szülteket. PDF programokhoz egészségügyi korlátozás nincs.</div></div></div>
         <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q6">Milyen a táplálkozási tanácsadás?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a6">Szigorú diétákban nem hiszek. Egyszerű, élhető tippeket kapsz – a 80/20-as elv, fehérjeprioritás és a rostbevitel hármasa. Nincsenek tiltólisták, koplalás vagy fenntarthatatlan szabályok. Belefér a kedvenc csokid is.</div></div></div>
-        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q7">Milyen fizetési módokat fogadsz el?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a7">Két módon fizethetsz: hagyományos banki átutalással (a megadott számlaszámra), vagy gyorsabban Revolut QR-kóddal – ezt a fizetési oldalon a "Revolut QR" fülön találod. Mindkét esetben a befizetés azonosítása után 24 órán belül küldöm a terméket.</div></div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q7">Milyen fizetési módokat fogadsz el?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a7">Háromféleképpen fizethetsz: banki átutalással (a megadott számlaszámra), Revolut QR-kóddal (a fizetési oldalon a „Revolut QR” fülön), vagy egyes termékeknél bankkártyával a Gumroadon. Átutalásnál és Revolutnál a befizetés azonosítása után 24 órán belül e-mailben küldöm a terméket; kártyás vásárlásnál a letöltés azonnali.</div></div></div>
         <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span data-i18n="faq.q8">Hogyan kapom meg az ingyenes anyagokat?</span><span class="faq-icon">+</span></button><div class="faq-answer"><div class="faq-answer-inner" data-i18n="faq.a8">A feliratkozási űrlap kitöltése után az Ingyenes Alakformáló Starter Csomag automatikusan, azonnal letöltődik a böngésződbe (ZIP). Ha nem indult el, nézd meg a Letöltések mappát, vagy írj nekem. Bármikor leiratkozhatsz.</div></div></div>
       </div>
     </div>
@@ -2596,9 +2774,9 @@ const translations = {
     "faq.title": "Kérdésed<br>van? <em>Válaszolok.</em>",
     "faq.note": "Ha nem találod a választ itt, írj bátran a kapcsolat szekcióban!",
     "faq.q1": "Hogyan zajlik a vásárlás folyamata?",
-    "faq.a1": "A „Megveszem\" gombra kattintva megjelenik a fizetési oldal, ahol választhatsz banki átutalás vagy Revolut QR-kódos fizetés között. Töltsd ki az adataidat (név, e-mail, lakcím), majd fizess a kiválasztott móddal. A beérkezés után 24 órán belül e-mailben küldöm a letöltési linket.",
+    "faq.a1": "Két úton vásárolhatsz. <strong>Átutalással:</strong> a „Megveszem” gombra kattintva megjelenik a fizetési oldal, ahol banki átutalás vagy Revolut QR-kódos fizetés közül választhatsz. Töltsd ki az adataidat (név, e-mail, lakcím), majd fizess – a befizetés beérkezése után 24 órán belül e-mailben küldöm a letöltési linket. <strong>Kártyával (Gumroad):</strong> azoknál a termékeknél, ahol „Kártyával, azonnal” gomb is van, a Gumroadon fizetsz bankkártyával, és a PDF-et azonnal letöltheted.",
     "faq.q2": "Hogyan kapom meg a PDF programot?",
-    "faq.a2": "Fizetés után 24 órán belül e-mailben küldöm a letöltési linket. A PDF-et bármilyen eszközön megnyithatod, kinyomtathatod, vagy offline is használhatod. Az anyag a tiéd marad örökre.",
+    "faq.a2": "Átutalásnál vagy Revolut QR-kódos fizetésnél a befizetés beérkezése után 24 órán belül e-mailben küldöm a letöltési linket. Kártyás (Gumroad) vásárlásnál a PDF azonnal letölthető, és a linket e-mailben is megkapod. A PDF-et bármilyen eszközön megnyithatod, kinyomtathatod, vagy offline is használhatod. Az anyag a tiéd marad örökre.",
     "faq.q3": "Mikor látok eredményt?",
     "faq.a3": "Az első változásokat már 2–3 hét után érezni fogod – energiaszintben, alvásban, közérzetben. Látható fizikai változásra általában 4–6 hét következetes munka kell. A coaching minimum 2 hónapra szól, mert ennyi idő kell a tartós eredményekhez.",
     "faq.q4": "Kell-e edzőtermi belépő?",
@@ -2608,7 +2786,7 @@ const translations = {
     "faq.q6": "Milyen a táplálkozási tanácsadás?",
     "faq.a6": "Szigorú diétákban nem hiszek. Egyszerű, élhető tippeket kapsz – a 80/20-as elv, fehérjeprioritás és a rostbevitel hármasa. Nincsenek tiltólisták, koplalás vagy fenntarthatatlan szabályok. Belefér a kedvenc csokid is.",
     "faq.q7": "Milyen fizetési módokat fogadsz el?",
-    "faq.a7": "Két módon fizethetsz: hagyományos banki átutalással (a megadott számlaszámra), vagy gyorsabban Revolut QR-kóddal – ezt a fizetési oldalon a \"Revolut QR\" fülön találod. Mindkét esetben a befizetés azonosítása után 24 órán belül küldöm a terméket.",
+    "faq.a7": "Háromféleképpen fizethetsz: banki átutalással (a megadott számlaszámra), Revolut QR-kóddal (a fizetési oldalon a „Revolut QR” fülön), vagy egyes termékeknél bankkártyával a Gumroadon. Átutalásnál és Revolutnál a befizetés azonosítása után 24 órán belül e-mailben küldöm a terméket; kártyás vásárlásnál a letöltés azonnali.",
     "faq.q8": "Hogyan kapom meg az Ingyenes Starter Csomagot?",
     "faq.a8": "A feliratkozási űrlap kitöltése után az Ingyenes Alakformáló Starter Csomag automatikusan, azonnal letöltődik a böngésződbe (ZIP). Ha nem indult el, nézd meg a Letöltések mappát, vagy írj nekem. Bármikor leiratkozhatsz.",
     "contact.label": "Kapcsolat",
@@ -2636,6 +2814,37 @@ const translations = {
     "programs.p5.title": "Erős 40 felett",
     "programs.p5.sub": "Terem + otthon · 8 hét · Kezdő",
     "programs.p5.desc": "Erősítő program 40 feletti nőknek: heti 2 termi és 2 otthoni edzés, ízületkímélő gyakorlatok rajzos magyarázattal, és pontosan leírva, mit csinálj aznap.",
+    "cmp.label": "Programválasztó",
+    "cmp.title": "Melyik program <em>való nekem?</em>",
+    "cmp.sub": "A programok egymás mellett: kinek szól, hol edzel, meddig tart, mire lesz szükséged, és mennyibe kerül.",
+    "cmp.h.prog": "Program",
+    "cmp.h.who": "Kinek",
+    "cmp.h.where": "Hol",
+    "cmp.h.time": "Időtartam",
+    "cmp.h.gear": "Eszköz",
+    "cmp.h.price": "Ár",
+    "cmp.home": "Otthon",
+    "cmp.gym": "Edzőterem",
+    "cmp.both": "Terem + otthon",
+    "cmp.p1.who": "Kezdőknek, akik otthon, edzőterem nélkül, ízületkímélően mozognának",
+    "cmp.p1.time": "<strong>4 hét</strong><small>heti 3 edzés, max. 30–40 perc</small>",
+    "cmp.p1.gear": "Vizespalack, szék",
+    "cmp.p6.who": "Akik az ünnepek alatt sem esnének ki a ritmusból, és januárban erősítenének",
+    "cmp.p6.time": "<strong>6 hét</strong><small>dec. 20. – jan. 31.</small>",
+    "cmp.p6.gear": "Szék, kézisúlyzó vagy vizes palack, mini gumiszalag, matrac",
+    "cmp.p6.price": "7 990 Ft<small>kártyával: 17 €</small>",
+    "cmp.p5.who": "40 feletti nőknek, akik most kezdenek, vagy kihagyás után térnek vissza",
+    "cmp.p5.time": "<strong>8 hét</strong><small>heti 2 termi + 2 otthoni edzés, kb. 40 perc</small>",
+    "cmp.p5.gear": "–",
+    "cmp.p5.price": "8 990 Ft<small>kártyával: 19 €</small>",
+    "cmp.p2.who": "Haladóknak, legalább 2–3 hónap edzőtermi tapasztalattal",
+    "cmp.p2.time": "<strong>8 hét</strong><small>heti 4 edzés</small>",
+    "cmp.p2.gear": "Gépek, szabad súlyok",
+    "cmp.p3.who": "Akik a két edzésprogramot és a Receptkönyvet egyben kérnék",
+    "cmp.p3.time": "–",
+    "cmp.p3.gear": "–",
+    "cmp.swipe": "Húzd oldalra a többi programért →",
+    "gumroad.label": "Kártyás fizetés",
     "footer.prog3": "Egészséges Receptkönyv",
     "footer.prog4": "Komplett Csomag",
     "footer.prog5": "Online 1:1 Coaching",
@@ -2912,9 +3121,9 @@ const translations = {
     "faq.title": "Hast du eine<br>Frage? <em>Ich antworte.</em>",
     "faq.note": "Wenn du hier keine Antwort findest, schreib mir gerne im Kontaktbereich!",
     "faq.q1": "Wie läuft der Kaufprozess ab?",
-    "faq.a1": "Wenn du auf „Kaufen\" klickst, öffnet sich die Zahlungsseite, wo du zwischen Banküberweisung oder Zahlung per Revolut-QR-Code wählen kannst. Fülle deine Daten aus (Name, E-Mail, Adresse) und bezahle mit der gewählten Methode. Nach Zahlungseingang sende ich dir innerhalb von 24 Stunden den Download-Link per E-Mail.",
+    "faq.a1": "Du hast zwei Möglichkeiten. <strong>Per Überweisung:</strong> Wenn du auf „Kaufen“ klickst, öffnet sich die Zahlungsseite, wo du zwischen Banküberweisung und Revolut-QR-Code wählst. Fülle deine Daten aus (Name, E-Mail, Adresse) und bezahle – nach Zahlungseingang sende ich dir innerhalb von 24 Stunden den Download-Link per E-Mail. <strong>Per Karte (Gumroad):</strong> Bei Produkten mit dem Button „Sofort mit Karte“ bezahlst du auf Gumroad mit Karte und kannst das PDF sofort herunterladen.",
     "faq.q2": "Wie erhalte ich das PDF-Programm?",
-    "faq.a2": "Nach der Zahlung sende ich dir innerhalb von 24 Stunden den Download-Link per E-Mail. Du kannst das PDF auf jedem Gerät öffnen, ausdrucken oder offline nutzen. Das Material bleibt dauerhaft dein Eigentum.",
+    "faq.a2": "Bei Überweisung oder Revolut-QR-Zahlung sende ich dir den Download-Link innerhalb von 24 Stunden nach Zahlungseingang per E-Mail. Beim Kauf mit Karte (Gumroad) kannst du das PDF sofort herunterladen, und den Link bekommst du zusätzlich per E-Mail. Du kannst das PDF auf jedem Gerät öffnen, ausdrucken oder offline nutzen. Das Material bleibt dauerhaft dein Eigentum.",
     "faq.q3": "Wann sehe ich Ergebnisse?",
     "faq.a3": "Die ersten Veränderungen wirst du bereits nach 2–3 Wochen spüren – im Energielevel, beim Schlafen, im allgemeinen Wohlbefinden. Sichtbare körperliche Veränderungen erfordern in der Regel 4–6 Wochen konsequente Arbeit. Das Coaching hat eine Mindestlaufzeit von 2 Monaten, weil nachhaltige Ergebnisse so viel Zeit brauchen.",
     "faq.q4": "Brauche ich eine Fitnessstudio-Mitgliedschaft?",
@@ -2924,7 +3133,7 @@ const translations = {
     "faq.q6": "Wie sieht die Ernährungsberatung aus?",
     "faq.a6": "Ich glaube nicht an strenge Diäten. Du erhältst einfache, alltagstaugliche Tipps – das Dreiergespann aus 80/20-Prinzip, Eiweißpriorität und maximaler Ballaststoffzufuhr. Keine Verbotslisten, kein Hungern und keine unhaltbaren Regeln. Auch deine Lieblingssüßigkeit passt rein.",
     "faq.q7": "Welche Zahlungsmethoden akzeptierst du?",
-    "faq.a7": "Du kannst auf zwei Wegen bezahlen: per klassischer Banküberweisung (auf die angegebene Kontonummer) oder schneller per Revolut-QR-Code – diesen findest du auf der Zahlungsseite im Tab \"Revolut QR\". In beiden Fällen sende ich das Produkt innerhalb von 24 Stunden nach Identifikation der Zahlung.",
+    "faq.a7": "Du kannst auf drei Wegen bezahlen: per Banküberweisung (auf die angegebene Kontonummer), per Revolut-QR-Code (auf der Zahlungsseite im Tab „Revolut QR“) oder bei ausgewählten Produkten mit Karte über Gumroad. Bei Überweisung und Revolut sende ich dir das Produkt innerhalb von 24 Stunden nach Identifikation der Zahlung per E-Mail; beim Kartenkauf ist der Download sofort verfügbar.",
     "faq.q8": "Wie erhalte ich die kostenlosen Materialien?",
     "faq.a8": "Nach dem Ausfüllen des Formulars wird dein kostenloses Starter-Paket sofort automatisch als ZIP-Datei in deinem Browser heruntergeladen. Falls der Download nicht startet, schau in deinem Download-Ordner nach oder schreib mir. Du kannst dich jederzeit abmelden.",
     "contact.label": "Kontakt",
@@ -2952,6 +3161,37 @@ const translations = {
     "programs.p5.title": "Stark ab 40",
     "programs.p5.sub": "Studio + Zuhause · 8 Wochen · Einsteiger",
     "programs.p5.desc": "Krafttraining für Frauen ab 40: pro Woche 2 Einheiten im Studio und 2 zu Hause, gelenkschonende Übungen mit Illustrationen und genau beschrieben, was du an jedem Tag machst.",
+    "cmp.label": "Programmvergleich",
+    "cmp.title": "Welches Programm <em>passt zu mir?</em>",
+    "cmp.sub": "Alle Programme nebeneinander: für wen, wo du trainierst, wie lange es dauert, was du brauchst und was es kostet.",
+    "cmp.h.prog": "Programm",
+    "cmp.h.who": "Für wen",
+    "cmp.h.where": "Wo",
+    "cmp.h.time": "Dauer",
+    "cmp.h.gear": "Ausrüstung",
+    "cmp.h.price": "Preis",
+    "cmp.home": "Zu Hause",
+    "cmp.gym": "Studio",
+    "cmp.both": "Studio + Zuhause",
+    "cmp.p1.who": "Für Einsteigerinnen, die gelenkschonend zu Hause ohne Studio trainieren möchten",
+    "cmp.p1.time": "<strong>4 Wochen</strong><small>3 Einheiten pro Woche, max. 30–40 Min.</small>",
+    "cmp.p1.gear": "Wasserflaschen, Stuhl",
+    "cmp.p6.who": "Für alle, die über die Feiertage im Rhythmus bleiben und im Januar Kraft aufbauen möchten",
+    "cmp.p6.time": "<strong>6 Wochen</strong><small>20. Dez. – 31. Jan.</small>",
+    "cmp.p6.gear": "Stuhl, Kurzhanteln oder Wasserflaschen, Mini-Band, Matte",
+    "cmp.p6.price": "7 990 Ft<small>per Karte: 17 €</small>",
+    "cmp.p5.who": "Für Frauen ab 40, die neu anfangen oder nach einer Pause zurückkehren",
+    "cmp.p5.time": "<strong>8 Wochen</strong><small>pro Woche 2× Studio + 2× zu Hause, ca. 40 Min.</small>",
+    "cmp.p5.gear": "–",
+    "cmp.p5.price": "8 990 Ft<small>per Karte: 19 €</small>",
+    "cmp.p2.who": "Für Fortgeschrittene mit mindestens 2–3 Monaten Studio-Erfahrung",
+    "cmp.p2.time": "<strong>8 Wochen</strong><small>4 Einheiten pro Woche</small>",
+    "cmp.p2.gear": "Geräte, Freihanteln",
+    "cmp.p3.who": "Für alle, die beide Trainingsprogramme und das Rezeptbuch zusammen möchten",
+    "cmp.p3.time": "–",
+    "cmp.p3.gear": "–",
+    "cmp.swipe": "Zur Seite wischen für weitere Programme →",
+    "gumroad.label": "Kartenzahlung",
     "footer.prog3": "Gesundes Rezeptbuch",
     "footer.prog4": "Komplettpaket",
     "footer.prog5": "Online 1:1 Coaching",
