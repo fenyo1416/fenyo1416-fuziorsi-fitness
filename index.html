@@ -874,6 +874,45 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
   .cmp-wrap{margin:0 -1rem}
   .cmp-table tbody{padding-left:1rem;padding-right:1rem}
 }
+/* ===== CSAPATAKCIÓ: felső sáv + szakasz ===== */
+#promo-bar{position:fixed;top:0;left:0;right:0;z-index:1001;background:var(--brown-dark);color:var(--beige-100);text-align:center;padding:.55rem 3rem;font-size:.8rem;line-height:1.45;letter-spacing:.01em}
+#promo-bar[hidden]{display:none}
+#promo-bar .promo-text{max-width:1100px;margin:0 auto}
+#promo-bar a{color:var(--beige-300);font-weight:500;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#promo-bar a:hover{color:var(--white)}
+#promo-close{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);width:34px;height:34px;background:none;border:none;color:rgba(242,234,217,.7);font-size:1.25rem;line-height:1;cursor:pointer;border-radius:50%;transition:color .2s,background .2s}
+#promo-close:hover{color:var(--white);background:rgba(255,255,255,.08)}
+nav{top:var(--promo-h,0px)}
+#hero{padding-top:calc(80px + var(--promo-h,0px))}
+html{scroll-padding-top:calc(var(--promo-h,0px) + 72px)}
+#csapatakcio{background:var(--beige-50);border-top:1px solid rgba(229,213,184,.55)}
+#csapatakcio[hidden]{display:none}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:980px;margin:0 auto}
+.team-card{background:var(--white);border:1px solid var(--beige-100);border-radius:20px;padding:2rem 2rem 1.6rem;box-shadow:var(--shadow-sm)}
+.team-kicker{font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--beige-400);margin-bottom:.4rem}
+.team-card h3{font-family:var(--serif);font-size:1.55rem;font-weight:500;color:var(--brown-dark);line-height:1.2;margin-bottom:1.2rem}
+.team-tiers{list-style:none}
+.team-tiers li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"who price" "badge price";align-items:center;gap:.25rem 1rem;padding:.85rem 0;border-top:1px solid var(--beige-100)}
+.team-who{grid-area:who;font-size:.92rem;font-weight:500;color:var(--brown-dark)}
+.team-badge{grid-area:badge;justify-self:start;font-size:.72rem;font-weight:500;color:var(--brown);background:var(--beige-50);border:1px solid var(--beige-200);border-radius:40px;padding:.15rem .65rem}
+.team-price{grid-area:price;font-family:var(--serif);font-size:1.45rem;font-weight:500;color:var(--brown);white-space:nowrap}
+.team-note{font-size:.78rem;color:var(--text-light);margin-top:.6rem;line-height:1.5}
+.team-currency{max-width:980px;margin:1rem auto 0;text-align:center;font-size:.82rem;color:var(--text-mid)}
+.team-currency:empty{display:none}
+.team-how{max-width:980px;margin:1.5rem auto 0;display:grid;grid-template-columns:1fr auto;gap:1.5rem 2.5rem;align-items:center;background:var(--beige-100);border:1px solid var(--beige-200);border-radius:20px;padding:2rem 2.2rem}
+.team-how h3{font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--brown-dark);margin-bottom:.5rem}
+.team-how p{font-size:.92rem;color:var(--text-mid);line-height:1.7;font-weight:300}
+.team-how .btn-primary{white-space:nowrap}
+@media(max-width:768px){
+  #promo-bar{font-size:.74rem;padding:.5rem 2.6rem .5rem 1rem;text-align:left}
+  #promo-close{right:.3rem}
+  #hero{padding-top:calc(70px + var(--promo-h,0px))}
+  .team-grid{grid-template-columns:1fr;gap:1rem}
+  .team-card{padding:1.5rem 1.4rem 1.2rem}
+  .team-card h3{font-size:1.35rem}
+  .team-how{grid-template-columns:1fr;padding:1.5rem 1.4rem}
+  .team-how .btn-primary{text-align:center;white-space:normal}
+}
 </style>
 <!-- EmailJS SDK – e-mail küldés közvetlenül a böngészőből, backend nélkül -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -895,6 +934,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
 </script>
 </head>
 <body>
+
+<!-- CSAPATAKCIÓ SÁV (2027. jan. 31-ig) -->
+<div id="promo-bar" role="region" aria-label="Csapatakció">
+  <p class="promo-text" data-i18n="promo.bar">Együtt könnyebb: csapatakció január 31-ig – 2 fő 15%, 3 fő 20%, coachingnál 4 főtől 25% kedvezmény. <a href="#csapatakcio">Részletek →</a></p>
+  <button type="button" id="promo-close" aria-label="Bezár / Schließen" onclick="closePromoBar()">×</button>
+</div>
 
 <!-- NAVBAR -->
 <nav id="navbar">
@@ -1048,6 +1093,46 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
         <p class="signup-privacy" data-i18n="signup.privacy">🔒 Az adataidat biztonságosan kezelem, harmadik félnek nem adom át.<br>Bármikor leiratkozhatsz egy kattintással.</p>
         <p style="font-size:.72rem;color:rgba(255,255,255,.35);text-align:center;margin-top:.5rem" data-i18n="signup.instant">📦 A „Küldöm" gombra kattintva a 4 ingyenes anyag (ZIP, ~130 KB) azonnal, automatikusan letöltődik a böngésződbe.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- CSAPATAKCIÓ (2027. jan. 31-ig) -->
+<section id="csapatakcio">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label" style="justify-content:center" data-i18n="team.label">Január 31-ig</p>
+      <h2 class="section-title" data-i18n="team.title">Együtt könnyebb: <em>csapatakció</em></h2>
+      <p class="section-sub" data-i18n="team.intro">A legtöbben nem a terv miatt adják fel januárban, hanem mert egyedül csinálják. Ha van valaki, aki számít rád, és te is számíthatsz rá, sokkal könnyebb kitartani. Januárban nem engedjük el a kezed.</p>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <p class="team-kicker" data-i18n="team.c1.kicker">Program</p>
+        <h3 data-i18n="programs.p6.title">Nyugodt ünnep, erős január</h3>
+        <ul class="team-tiers">
+          <li><span class="team-who" data-i18n="team.p2">2 fő</span><span class="team-badge" data-i18n="team.d15">15% kedvezmény</span><span class="team-price" data-i18n="team.pp1">6 790 Ft/fő</span></li>
+          <li><span class="team-who" data-i18n="team.p3plus">3 fő vagy több</span><span class="team-badge" data-i18n="team.d20">20% kedvezmény</span><span class="team-price" data-i18n="team.pp2">6 390 Ft/fő</span></li>
+        </ul>
+      </div>
+      <div class="team-card">
+        <p class="team-kicker" data-i18n="team.c2.kicker">Coaching</p>
+        <h3 data-i18n="team.c2.title">Havi online 1:1 coaching</h3>
+        <ul class="team-tiers">
+          <li><span class="team-who" data-i18n="team.p2">2 fő</span><span class="team-badge" data-i18n="team.d15">15% kedvezmény</span><span class="team-price" data-i18n="team.pp3">17 000 Ft/fő</span></li>
+          <li><span class="team-who" data-i18n="team.p3">3 fő</span><span class="team-badge" data-i18n="team.d20">20% kedvezmény</span><span class="team-price" data-i18n="team.pp4">16 000 Ft/fő</span></li>
+          <li><span class="team-who" data-i18n="team.p4plus">4 fő vagy több</span><span class="team-badge" data-i18n="team.d25">25% kedvezmény</span><span class="team-price" data-i18n="team.pp5">15 000 Ft/fő</span></li>
+        </ul>
+        <p class="team-note" data-i18n="team.c2.note">A kedvezmény az első hónap díjára vonatkozik.</p>
+      </div>
+    </div>
+    <p class="team-currency" data-i18n="team.currency"></p>
+    <div class="team-how reveal">
+      <div>
+        <h3 data-i18n="team.how.title">Hogyan működik?</h3>
+        <p data-i18n="team.how.text">Írj nekem e-mailt: melyiket választjátok, és a társaid nevét és e-mail-címét. Elküldöm az utalási adatokat, és mindenki a saját címére kapja a programot, a coachingnál pedig a saját felmérését. Az akció 2027. január 31-ig érvényes, csak banki átutalással (kártyás vásárlásra nem vonatkozik).</p>
+      </div>
+      <a class="btn-primary" data-lang-only="hu" href="mailto:orsi0406@gmail.com?subject=Csapatakci%C3%B3" data-cta="team-email">Csapatban kezdünk →</a>
+      <a class="btn-primary" data-lang-only="de" hidden href="mailto:orsi0406@gmail.com?subject=Team-Aktion" data-cta="team-email-de">Gemeinsam starten →</a>
     </div>
   </div>
 </section>
@@ -2104,6 +2189,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offs
     <p>Panasz esetén kérjük, írjon az orsi0406@gmail.com e-mail címre. A Szolgáltató 15 munkanapon belül válaszol a beérkezett panaszokra.</p>
     <h2>8. Alkalmazandó jog</h2>
     <p>Jelen ÁSZF-re a magyar jog az irányadó. A felek közötti jogvitában a magyar bíróságok rendelkeznek hatáskörrel.</p>
+    <h2>9. Csapatakció</h2>
+    <p>Csapatakció (2026. december 15. – 2027. január 31.): a Nyugodt ünnep, erős január programra 2 fős közös rendelésnél fejenként 15%, 3 vagy több fősnél fejenként 20% kedvezmény jár; a havi online 1:1 coaching első havi díjából 2 fősnél 15%, 3 fősnél 20%, 4 vagy több fősnél 25%. A kedvezmény egy közös, banki átutalással fizetett rendelésre érvényes, a résztvevők nevének és e-mail-címének megadásával. Más kedvezménnyel nem vonható össze, kártyás (Gumroad) vásárlásra nem vonatkozik.</p>
   </div>
 </div>
 
@@ -2814,6 +2901,29 @@ const translations = {
     "programs.p5.title": "Erős 40 felett",
     "programs.p5.sub": "Terem + otthon · 8 hét · Kezdő",
     "programs.p5.desc": "Erősítő program 40 feletti nőknek: heti 2 termi és 2 otthoni edzés, ízületkímélő gyakorlatok rajzos magyarázattal, és pontosan leírva, mit csinálj aznap.",
+    "promo.bar": "Együtt könnyebb: csapatakció január 31-ig – 2 fő 15%, 3 fő 20%, coachingnál 4 főtől 25% kedvezmény. <a href=\"#csapatakcio\">Részletek →</a>",
+    "team.label": "Január 31-ig",
+    "team.title": "Együtt könnyebb: <em>csapatakció</em>",
+    "team.intro": "A legtöbben nem a terv miatt adják fel januárban, hanem mert egyedül csinálják. Ha van valaki, aki számít rád, és te is számíthatsz rá, sokkal könnyebb kitartani. Januárban nem engedjük el a kezed.",
+    "team.c1.kicker": "Program",
+    "team.c2.kicker": "Coaching",
+    "team.c2.title": "Havi online 1:1 coaching",
+    "team.p2": "2 fő",
+    "team.p3plus": "3 fő vagy több",
+    "team.p3": "3 fő",
+    "team.p4plus": "4 fő vagy több",
+    "team.d15": "15% kedvezmény",
+    "team.d20": "20% kedvezmény",
+    "team.d25": "25% kedvezmény",
+    "team.pp1": "6 790 Ft/fő",
+    "team.pp2": "6 390 Ft/fő",
+    "team.pp3": "17 000 Ft/fő",
+    "team.pp4": "16 000 Ft/fő",
+    "team.pp5": "15 000 Ft/fő",
+    "team.c2.note": "A kedvezmény az első hónap díjára vonatkozik.",
+    "team.currency": "",
+    "team.how.title": "Hogyan működik?",
+    "team.how.text": "Írj nekem e-mailt: melyiket választjátok, és a társaid nevét és e-mail-címét. Elküldöm az utalási adatokat, és mindenki a saját címére kapja a programot, a coachingnál pedig a saját felmérését. Az akció 2027. január 31-ig érvényes, csak banki átutalással (kártyás vásárlásra nem vonatkozik).",
     "cmp.label": "Programválasztó",
     "cmp.title": "Melyik program <em>való nekem?</em>",
     "cmp.sub": "A programok egymás mellett: kinek szól, hol edzel, meddig tart, mire lesz szükséged, és mennyibe kerül.",
@@ -3161,6 +3271,29 @@ const translations = {
     "programs.p5.title": "Stark ab 40",
     "programs.p5.sub": "Studio + Zuhause · 8 Wochen · Einsteiger",
     "programs.p5.desc": "Krafttraining für Frauen ab 40: pro Woche 2 Einheiten im Studio und 2 zu Hause, gelenkschonende Übungen mit Illustrationen und genau beschrieben, was du an jedem Tag machst.",
+    "promo.bar": "Gemeinsam leichter: Team-Aktion bis 31. Jänner – 2 Personen 15 %, 3 Personen 20 %, beim Coaching ab 4 Personen 25 % Rabatt. <a href=\"#csapatakcio\">Details →</a>",
+    "team.label": "Bis 31. Jänner",
+    "team.title": "Gemeinsam leichter: <em>Team-Aktion</em>",
+    "team.intro": "Die meisten geben im Jänner nicht wegen des Plans auf, sondern weil sie es allein machen. Wenn jemand auf dich zählt und du auf diese Person zählen kannst, fällt das Dranbleiben viel leichter. Im Jänner lassen wir deine Hand nicht los.",
+    "team.c1.kicker": "Programm",
+    "team.c2.kicker": "Coaching",
+    "team.c2.title": "Monatliches Online-1:1-Coaching",
+    "team.p2": "2 Personen",
+    "team.p3plus": "3 Personen oder mehr",
+    "team.p3": "3 Personen",
+    "team.p4plus": "4 Personen oder mehr",
+    "team.d15": "15 % Rabatt",
+    "team.d20": "20 % Rabatt",
+    "team.d25": "25 % Rabatt",
+    "team.pp1": "6 790 Ft/Person",
+    "team.pp2": "6 390 Ft/Person",
+    "team.pp3": "17 000 Ft/Person",
+    "team.pp4": "16 000 Ft/Person",
+    "team.pp5": "15 000 Ft/Person",
+    "team.c2.note": "Der Rabatt gilt für die Gebühr des ersten Monats.",
+    "team.currency": "Preise in Forint, Bezahlung per Banküberweisung.",
+    "team.how.title": "So funktioniert’s",
+    "team.how.text": "Schreib mir eine E-Mail: welches Angebot ihr wählt und die Namen und E-Mail-Adressen deiner Mitstreiter. Ich schicke euch die Überweisungsdaten, und alle bekommen das Programm an ihre eigene Adresse, beim Coaching jeweils die eigene Zustandsanalyse. Die Aktion gilt bis 31. Jänner 2027, nur per Banküberweisung (nicht für Kartenkäufe).",
     "cmp.label": "Programmvergleich",
     "cmp.title": "Welches Programm <em>passt zu mir?</em>",
     "cmp.sub": "Alle Programme nebeneinander: für wen, wo du trainierst, wie lange es dauert, was du brauchst und was es kostet.",
@@ -3333,6 +3466,32 @@ function setLang(lang){
     noteEl.childNodes[0].textContent = noteText + ' ';
   }
 }
+
+
+// ===== CSAPATAKCIÓ SÁV =====
+(function(){
+  var KEY = 'csapatakcio_bar_closed';
+  var END = new Date('2027-02-01T00:00:00+01:00');
+  var bar = document.getElementById('promo-bar');
+  var sec = document.getElementById('csapatakcio');
+  function sync(){
+    var h = (bar && !bar.hidden) ? bar.offsetHeight : 0;
+    document.documentElement.style.setProperty('--promo-h', h + 'px');
+  }
+  window.closePromoBar = function(){
+    if (bar) bar.hidden = true;
+    try { localStorage.setItem(KEY, '1'); } catch(e) {}
+    sync();
+  };
+  var expired = new Date() >= END;
+  var closed = false;
+  try { closed = localStorage.getItem(KEY) === '1'; } catch(e) {}
+  if (expired && sec) sec.hidden = true;
+  if (bar && (expired || closed)) bar.hidden = true;
+  sync();
+  window.addEventListener('resize', sync);
+  if (bar && window.ResizeObserver) new ResizeObserver(sync).observe(bar);
+})();
 
 // Initialize with Hungarian (default)
 setLang('hu');
